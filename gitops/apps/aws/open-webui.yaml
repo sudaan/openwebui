@@ -16,7 +16,7 @@ spec:
         valueFiles:
           - $values/gitops/values/open-webui/common.yaml
           - $values/gitops/values/open-webui/aws.yaml
-    - repoURL: https://github.com/CHANGE-ME/openwebui.git
+    - repoURL: git@github.com:sudaan/openwebui.git
       targetRevision: main
       ref: values
   destination:

@@ -10,7 +10,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/CHANGE-ME/openwebui.git
+    repoURL: git@github.com:sudaan/openwebui.git
     targetRevision: main
     path: gitops/workloads/litellm
   destination:
