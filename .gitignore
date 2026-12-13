@@ -1,0 +1,14 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+*.tfvars
+!*.tfvars.example
+backend.hcl
+
+# kind kubeconfig written by terraform/envs/local
+kubeconfig
+
+.DS_Store

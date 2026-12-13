@@ -1,0 +1,20 @@
+# LiteLLM proxy config. Each model_name shows up as a model in Open WebUI.
+# model: bedrock/<Bedrock model ID or cross-region inference profile ID>
+# Enable access to these models in the Bedrock console first, and keep the
+# region in sync with aws_region in terraform/envs/aws.
+# Editing this file + pushing rolls the Deployment (configMapGenerator adds a content hash).
+model_list:
+  - model_name: claude-sonnet
+    litellm_params:
+      model: bedrock/us.anthropic.claude-sonnet-4-5-20250929-v1:0
+      aws_region_name: us-east-1
+  - model_name: claude-haiku
+    litellm_params:
+      model: bedrock/us.anthropic.claude-haiku-4-5-20251001-v1:0
+      aws_region_name: us-east-1
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+
+litellm_settings:
+  drop_params: true

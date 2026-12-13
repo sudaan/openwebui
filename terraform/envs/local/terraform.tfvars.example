@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars (git-ignored) and fill in.
+repo_url    = "https://github.com/<your-github-user>/openwebui.git"
+repo_branch = "main"
+
+# Only for a private repo:
+# github_username = "<your-github-user>"
+# github_token    = "github_pat_..."

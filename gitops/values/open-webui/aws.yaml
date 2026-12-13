@@ -1,0 +1,24 @@
+# AWS EKS: no Ollama; models come from Bedrock through the in-cluster LiteLLM proxy.
+
+ollama:
+  enabled: false
+
+enableOpenaiApi: true
+openaiBaseApiUrl: http://litellm.litellm.svc.cluster.local:4000/v1
+
+persistence:
+  enabled: true
+  size: 10Gi
+  storageClass: gp3 # created by terraform/envs/aws
+
+extraEnvVars:
+  - name: WEBUI_SECRET_KEY
+    valueFrom:
+      secretKeyRef:
+        name: open-webui-secrets # created by terraform/envs/aws
+        key: WEBUI_SECRET_KEY
+  - name: OPENAI_API_KEY # = LiteLLM master key
+    valueFrom:
+      secretKeyRef:
+        name: open-webui-secrets
+        key: OPENAI_API_KEY

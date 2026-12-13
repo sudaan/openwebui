@@ -1,0 +1,31 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: open-webui
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  sources:
+    - repoURL: https://helm.openwebui.com
+      chart: open-webui
+      targetRevision: "6.*" # pin to an exact version once you've tested one
+      helm:
+        releaseName: open-webui
+        valueFiles:
+          - $values/gitops/values/open-webui/common.yaml
+          - $values/gitops/values/open-webui/aws.yaml
+    - repoURL: https://github.com/CHANGE-ME/openwebui.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: open-webui
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

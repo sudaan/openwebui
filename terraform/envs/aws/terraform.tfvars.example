@@ -1,0 +1,10 @@
+# Copy to terraform.tfvars (git-ignored) and fill in.
+repo_url   = "https://github.com/<your-github-user>/openwebui.git"
+aws_region = "us-east-1"
+
+# node_instance_types = ["m6i.large"]
+# node_desired_size   = 2
+
+# Only for a private repo:
+# github_username = "<your-github-user>"
+# github_token    = "github_pat_..."

@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: open-webui
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  sources:
+    # Upstream chart (bundles the Ollama sub-chart).
+    - repoURL: https://helm.openwebui.com
+      chart: open-webui
+      targetRevision: "6.*" # pin to an exact version once you've tested one
+      helm:
+        releaseName: open-webui
+        valueFiles:
+          - $values/gitops/values/open-webui/common.yaml
+          - $values/gitops/values/open-webui/local.yaml
+    # This repo, referenced above as $values. Must match repo_url in terraform.tfvars.
+    - repoURL: https://github.com/CHANGE-ME/openwebui.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: open-webui
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

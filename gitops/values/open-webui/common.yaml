@@ -1,0 +1,22 @@
+# Values shared by every environment.
+# Note: Helm replaces (does not merge) lists across value files, so env-specific
+# lists such as extraEnvVars live only in the env files.
+
+replicaCount: 1
+
+pipelines:
+  enabled: false
+
+persistence:
+  enabled: true
+  size: 5Gi
+
+service:
+  type: ClusterIP
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    memory: 2Gi
