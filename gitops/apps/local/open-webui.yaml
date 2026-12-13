@@ -18,7 +18,7 @@ spec:
           - $values/gitops/values/open-webui/common.yaml
           - $values/gitops/values/open-webui/local.yaml
     # This repo, referenced above as $values. Must match repo_url in terraform.tfvars.
-    - repoURL: git@github.com:sudaan/openwebui.git
+    - repoURL: https://github.com/sudaan/openwebui.git
       targetRevision: main
       ref: values
   destination:
